@@ -1,6 +1,6 @@
 # Extra analyses (test split)
 
-Final runs found: 27. Mean ± sample SD over seeds unless stated otherwise.
+Final runs found: 36. Mean ± sample SD over seeds unless stated otherwise.
 
 ## 1. Headline numbers
 
@@ -11,12 +11,15 @@ Noise avg / Resolution avg = accuracy averaged over the five primary severity le
 | Baseline CNN | standard training | 53.2 ± 1.3 | 37.5 ± 0.4 | 38.0 ± 0.4 | 45.6 ± 2.4 | 28.8 ± 2.1 | 28.6 ± 1.7 |
 | Baseline CNN | noise augmentation | 53.5 ± 0.4 | 47.5 ± 0.5 | 39.4 ± 0.3 | 45.9 ± 1.1 | 39.4 ± 0.5 | 31.2 ± 0.3 |
 | Baseline CNN | standard, clean-selected checkpoint | 53.9 ± 0.5 | 34.4 ± 3.6 | 38.7 ± 2.1 | 46.1 ± 1.6 | 26.5 ± 2.8 | 29.6 ± 3.2 |
-| ResNet-18 (pretrained) | standard training | 61.2 ± 1.4 | 37.8 ± 2.5 | 38.6 ± 0.9 | 53.4 ± 5.1 | 25.3 ± 2.8 | 27.3 ± 1.5 |
-| ResNet-18 (pretrained) | noise augmentation | 63.1 ± 1.1 | 56.7 ± 0.4 | 47.7 ± 2.3 | 57.8 ± 1.1 | 50.5 ± 1.0 | 39.3 ± 2.1 |
-| ResNet-18 (pretrained) | standard, clean-selected checkpoint | 63.7 ± 0.3 | 33.7 ± 2.8 | 39.7 ± 1.2 | 58.9 ± 0.8 | 23.2 ± 3.2 | 30.5 ± 0.8 |
-| ViT-B/16 (pretrained) | standard training | 69.3 ± 1.1 | 44.0 ± 0.3 | 45.8 ± 0.9 | 65.3 ± 2.0 | 37.8 ± 0.6 | 39.9 ± 0.9 |
-| ViT-B/16 (pretrained) | noise augmentation | 68.5 ± 0.5 | 61.9 ± 0.1 | 49.8 ± 0.7 | 63.9 ± 0.5 | 56.3 ± 0.7 | 43.2 ± 0.4 |
-| ViT-B/16 (pretrained) | standard, clean-selected checkpoint | 69.5 ± 0.4 | 43.2 ± 0.3 | 45.7 ± 0.4 | 65.8 ± 0.5 | 37.4 ± 1.0 | 39.9 ± 0.7 |
+| ResNet-18 (IN-1k) | standard training | 61.2 ± 1.4 | 37.8 ± 2.5 | 38.6 ± 0.9 | 53.4 ± 5.1 | 25.3 ± 2.8 | 27.3 ± 1.5 |
+| ResNet-18 (IN-1k) | noise augmentation | 63.1 ± 1.1 | 56.7 ± 0.4 | 47.7 ± 2.3 | 57.8 ± 1.1 | 50.5 ± 1.0 | 39.3 ± 2.1 |
+| ResNet-18 (IN-1k) | standard, clean-selected checkpoint | 63.7 ± 0.3 | 33.7 ± 2.8 | 39.7 ± 1.2 | 58.9 ± 0.8 | 23.2 ± 3.2 | 30.5 ± 0.8 |
+| ResNet-50 (IN-1k) | standard training | 63.4 ± 0.8 | 37.1 ± 2.5 | 39.2 ± 4.2 | 57.7 ± 2.1 | 24.5 ± 1.9 | 31.3 ± 1.1 |
+| ResNet-50 (IN-1k) | noise augmentation | 64.2 ± 1.3 | 54.1 ± 0.7 | 45.1 ± 1.4 | 59.1 ± 1.4 | 48.2 ± 1.1 | 38.1 ± 1.5 |
+| ResNet-50 (IN-1k) | standard, clean-selected checkpoint | 63.6 ± 1.0 | 32.8 ± 2.5 | 37.7 ± 2.7 | 58.4 ± 1.6 | 22.9 ± 1.1 | 30.2 ± 1.8 |
+| ViT-B/16 (IN-21k) | standard training | 69.3 ± 1.1 | 44.0 ± 0.3 | 45.8 ± 0.9 | 65.3 ± 2.0 | 37.8 ± 0.6 | 39.9 ± 0.9 |
+| ViT-B/16 (IN-21k) | noise augmentation | 68.5 ± 0.5 | 61.9 ± 0.1 | 49.8 ± 0.7 | 63.9 ± 0.5 | 56.3 ± 0.7 | 43.2 ± 0.4 |
+| ViT-B/16 (IN-21k) | standard, clean-selected checkpoint | 69.5 ± 0.4 | 43.2 ± 0.3 | 45.7 ± 0.4 | 65.8 ± 0.5 | 37.4 ± 1.0 | 39.9 ± 0.7 |
 
 ## 2. Prediction collapse
 
@@ -57,72 +60,105 @@ True class shares in the test split: angry 13.8%, disgust 1.2%, fear 14.6%, happ
 | Baseline CNN | standard, clean-selected checkpoint | res_24 | 36.2 ± 3.8 | happy, sad, sad |
 | Baseline CNN | standard, clean-selected checkpoint | res_16 | 40.3 ± 4.8 | happy, happy, happy |
 | Baseline CNN | standard, clean-selected checkpoint | res_8 | 42.9 ± 10.3 | angry, happy, neutral |
-| ResNet-18 (pretrained) | standard training | clean | 30.4 ± 2.9 | happy, happy, happy |
-| ResNet-18 (pretrained) | standard training | noise_0.025 | 31.2 ± 2.9 | sad, happy, sad |
-| ResNet-18 (pretrained) | standard training | noise_0.05 | 37.9 ± 10.0 | sad, happy, happy |
-| ResNet-18 (pretrained) | standard training | noise_0.1 | 48.2 ± 13.2 | sad, happy, happy |
-| ResNet-18 (pretrained) | standard training | noise_0.15 | 59.4 ± 13.8 | happy, happy, sad |
-| ResNet-18 (pretrained) | standard training | noise_0.2 | 71.3 ± 9.9 | happy, happy, sad |
-| ResNet-18 (pretrained) | standard training | res_40 | 34.8 ± 7.4 | happy, happy, happy |
-| ResNet-18 (pretrained) | standard training | res_32 | 38.6 ± 10.8 | happy, happy, happy |
-| ResNet-18 (pretrained) | standard training | res_24 | 53.3 ± 13.5 | happy, happy, happy |
-| ResNet-18 (pretrained) | standard training | res_16 | 51.7 ± 12.7 | sad, sad, happy |
-| ResNet-18 (pretrained) | standard training | res_8 | 78.7 ± 18.1 | neutral, sad, happy |
-| ResNet-18 (pretrained) | noise augmentation | clean | 27.7 ± 2.1 | sad, happy, happy |
-| ResNet-18 (pretrained) | noise augmentation | noise_0.025 | 27.4 ± 1.5 | sad, neutral, happy |
-| ResNet-18 (pretrained) | noise augmentation | noise_0.05 | 27.5 ± 1.8 | happy, neutral, happy |
-| ResNet-18 (pretrained) | noise augmentation | noise_0.1 | 27.8 ± 2.8 | happy, neutral, happy |
-| ResNet-18 (pretrained) | noise augmentation | noise_0.15 | 27.5 ± 3.3 | neutral, neutral, happy |
-| ResNet-18 (pretrained) | noise augmentation | noise_0.2 | 27.3 ± 2.7 | neutral, neutral, sad |
-| ResNet-18 (pretrained) | noise augmentation | res_40 | 29.6 ± 6.6 | sad, happy, happy |
-| ResNet-18 (pretrained) | noise augmentation | res_32 | 30.8 ± 9.0 | sad, happy, happy |
-| ResNet-18 (pretrained) | noise augmentation | res_24 | 33.5 ± 10.1 | sad, happy, happy |
-| ResNet-18 (pretrained) | noise augmentation | res_16 | 39.1 ± 12.7 | sad, neutral, happy |
-| ResNet-18 (pretrained) | noise augmentation | res_8 | 71.8 ± 12.6 | sad, happy, happy |
-| ResNet-18 (pretrained) | standard, clean-selected checkpoint | clean | 27.2 ± 1.2 | happy, happy, happy |
-| ResNet-18 (pretrained) | standard, clean-selected checkpoint | noise_0.025 | 34.2 ± 5.1 | neutral, neutral, neutral |
-| ResNet-18 (pretrained) | standard, clean-selected checkpoint | noise_0.05 | 35.0 ± 5.6 | sad, neutral, neutral |
-| ResNet-18 (pretrained) | standard, clean-selected checkpoint | noise_0.1 | 73.8 ± 14.9 | sad, sad, sad |
-| ResNet-18 (pretrained) | standard, clean-selected checkpoint | noise_0.15 | 84.2 ± 15.2 | sad, sad, sad |
-| ResNet-18 (pretrained) | standard, clean-selected checkpoint | noise_0.2 | 87.6 ± 15.3 | sad, sad, sad |
-| ResNet-18 (pretrained) | standard, clean-selected checkpoint | res_40 | 29.4 ± 2.1 | happy, happy, happy |
-| ResNet-18 (pretrained) | standard, clean-selected checkpoint | res_32 | 31.4 ± 1.8 | happy, happy, happy |
-| ResNet-18 (pretrained) | standard, clean-selected checkpoint | res_24 | 39.9 ± 2.9 | happy, happy, happy |
-| ResNet-18 (pretrained) | standard, clean-selected checkpoint | res_16 | 41.9 ± 14.5 | happy, sad, sad |
-| ResNet-18 (pretrained) | standard, clean-selected checkpoint | res_8 | 74.9 ± 24.2 | neutral, sad, sad |
-| ViT-B/16 (pretrained) | standard training | clean | 26.4 ± 0.4 | happy, happy, happy |
-| ViT-B/16 (pretrained) | standard training | noise_0.025 | 25.0 ± 0.3 | happy, happy, happy |
-| ViT-B/16 (pretrained) | standard training | noise_0.05 | 29.6 ± 2.1 | sad, sad, sad |
-| ViT-B/16 (pretrained) | standard training | noise_0.1 | 38.2 ± 7.2 | sad, sad, sad |
-| ViT-B/16 (pretrained) | standard training | noise_0.15 | 38.3 ± 16.6 | sad, sad, sad |
-| ViT-B/16 (pretrained) | standard training | noise_0.2 | 45.3 ± 18.4 | sad, angry, angry |
-| ViT-B/16 (pretrained) | standard training | res_40 | 25.5 ± 0.6 | happy, happy, happy |
-| ViT-B/16 (pretrained) | standard training | res_32 | 26.2 ± 1.2 | sad, sad, sad |
-| ViT-B/16 (pretrained) | standard training | res_24 | 34.1 ± 2.6 | sad, sad, sad |
-| ViT-B/16 (pretrained) | standard training | res_16 | 38.7 ± 5.6 | sad, sad, sad |
-| ViT-B/16 (pretrained) | standard training | res_8 | 58.0 ± 22.3 | sad, sad, angry |
-| ViT-B/16 (pretrained) | noise augmentation | clean | 26.3 ± 0.3 | happy, happy, happy |
-| ViT-B/16 (pretrained) | noise augmentation | noise_0.025 | 26.2 ± 0.2 | happy, happy, happy |
-| ViT-B/16 (pretrained) | noise augmentation | noise_0.05 | 26.6 ± 0.3 | happy, happy, happy |
-| ViT-B/16 (pretrained) | noise augmentation | noise_0.1 | 27.1 ± 0.3 | happy, happy, happy |
-| ViT-B/16 (pretrained) | noise augmentation | noise_0.15 | 28.2 ± 0.4 | happy, happy, happy |
-| ViT-B/16 (pretrained) | noise augmentation | noise_0.2 | 29.7 ± 0.6 | happy, happy, happy |
-| ViT-B/16 (pretrained) | noise augmentation | res_40 | 25.9 ± 0.2 | happy, happy, happy |
-| ViT-B/16 (pretrained) | noise augmentation | res_32 | 28.7 ± 1.6 | sad, sad, sad |
-| ViT-B/16 (pretrained) | noise augmentation | res_24 | 37.4 ± 3.1 | sad, sad, sad |
-| ViT-B/16 (pretrained) | noise augmentation | res_16 | 40.6 ± 3.9 | sad, sad, sad |
-| ViT-B/16 (pretrained) | noise augmentation | res_8 | 85.8 ± 4.9 | sad, sad, sad |
-| ViT-B/16 (pretrained) | standard, clean-selected checkpoint | clean | 25.9 ± 0.4 | happy, happy, happy |
-| ViT-B/16 (pretrained) | standard, clean-selected checkpoint | noise_0.025 | 25.5 ± 1.6 | happy, sad, happy |
-| ViT-B/16 (pretrained) | standard, clean-selected checkpoint | noise_0.05 | 31.7 ± 2.6 | sad, sad, sad |
-| ViT-B/16 (pretrained) | standard, clean-selected checkpoint | noise_0.1 | 40.1 ± 4.6 | sad, sad, sad |
-| ViT-B/16 (pretrained) | standard, clean-selected checkpoint | noise_0.15 | 39.9 ± 11.9 | sad, sad, sad |
-| ViT-B/16 (pretrained) | standard, clean-selected checkpoint | noise_0.2 | 42.8 ± 17.5 | sad, angry, neutral |
-| ViT-B/16 (pretrained) | standard, clean-selected checkpoint | res_40 | 25.6 ± 0.4 | happy, happy, happy |
-| ViT-B/16 (pretrained) | standard, clean-selected checkpoint | res_32 | 26.1 ± 1.4 | sad, sad, sad |
-| ViT-B/16 (pretrained) | standard, clean-selected checkpoint | res_24 | 32.6 ± 2.9 | sad, sad, sad |
-| ViT-B/16 (pretrained) | standard, clean-selected checkpoint | res_16 | 36.5 ± 3.0 | sad, sad, sad |
-| ViT-B/16 (pretrained) | standard, clean-selected checkpoint | res_8 | 55.4 ± 13.6 | sad, fear, angry |
+| ResNet-18 (IN-1k) | standard training | clean | 30.4 ± 2.9 | happy, happy, happy |
+| ResNet-18 (IN-1k) | standard training | noise_0.025 | 31.2 ± 2.9 | sad, happy, sad |
+| ResNet-18 (IN-1k) | standard training | noise_0.05 | 37.9 ± 10.0 | sad, happy, happy |
+| ResNet-18 (IN-1k) | standard training | noise_0.1 | 48.2 ± 13.2 | sad, happy, happy |
+| ResNet-18 (IN-1k) | standard training | noise_0.15 | 59.4 ± 13.8 | happy, happy, sad |
+| ResNet-18 (IN-1k) | standard training | noise_0.2 | 71.3 ± 9.9 | happy, happy, sad |
+| ResNet-18 (IN-1k) | standard training | res_40 | 34.8 ± 7.4 | happy, happy, happy |
+| ResNet-18 (IN-1k) | standard training | res_32 | 38.6 ± 10.8 | happy, happy, happy |
+| ResNet-18 (IN-1k) | standard training | res_24 | 53.3 ± 13.5 | happy, happy, happy |
+| ResNet-18 (IN-1k) | standard training | res_16 | 51.7 ± 12.7 | sad, sad, happy |
+| ResNet-18 (IN-1k) | standard training | res_8 | 78.7 ± 18.1 | neutral, sad, happy |
+| ResNet-18 (IN-1k) | noise augmentation | clean | 27.7 ± 2.1 | sad, happy, happy |
+| ResNet-18 (IN-1k) | noise augmentation | noise_0.025 | 27.4 ± 1.5 | sad, neutral, happy |
+| ResNet-18 (IN-1k) | noise augmentation | noise_0.05 | 27.5 ± 1.8 | happy, neutral, happy |
+| ResNet-18 (IN-1k) | noise augmentation | noise_0.1 | 27.8 ± 2.8 | happy, neutral, happy |
+| ResNet-18 (IN-1k) | noise augmentation | noise_0.15 | 27.5 ± 3.3 | neutral, neutral, happy |
+| ResNet-18 (IN-1k) | noise augmentation | noise_0.2 | 27.3 ± 2.7 | neutral, neutral, sad |
+| ResNet-18 (IN-1k) | noise augmentation | res_40 | 29.6 ± 6.6 | sad, happy, happy |
+| ResNet-18 (IN-1k) | noise augmentation | res_32 | 30.8 ± 9.0 | sad, happy, happy |
+| ResNet-18 (IN-1k) | noise augmentation | res_24 | 33.5 ± 10.1 | sad, happy, happy |
+| ResNet-18 (IN-1k) | noise augmentation | res_16 | 39.1 ± 12.7 | sad, neutral, happy |
+| ResNet-18 (IN-1k) | noise augmentation | res_8 | 71.8 ± 12.6 | sad, happy, happy |
+| ResNet-18 (IN-1k) | standard, clean-selected checkpoint | clean | 27.2 ± 1.2 | happy, happy, happy |
+| ResNet-18 (IN-1k) | standard, clean-selected checkpoint | noise_0.025 | 34.2 ± 5.1 | neutral, neutral, neutral |
+| ResNet-18 (IN-1k) | standard, clean-selected checkpoint | noise_0.05 | 35.0 ± 5.6 | sad, neutral, neutral |
+| ResNet-18 (IN-1k) | standard, clean-selected checkpoint | noise_0.1 | 73.8 ± 14.9 | sad, sad, sad |
+| ResNet-18 (IN-1k) | standard, clean-selected checkpoint | noise_0.15 | 84.2 ± 15.2 | sad, sad, sad |
+| ResNet-18 (IN-1k) | standard, clean-selected checkpoint | noise_0.2 | 87.6 ± 15.3 | sad, sad, sad |
+| ResNet-18 (IN-1k) | standard, clean-selected checkpoint | res_40 | 29.4 ± 2.1 | happy, happy, happy |
+| ResNet-18 (IN-1k) | standard, clean-selected checkpoint | res_32 | 31.4 ± 1.8 | happy, happy, happy |
+| ResNet-18 (IN-1k) | standard, clean-selected checkpoint | res_24 | 39.9 ± 2.9 | happy, happy, happy |
+| ResNet-18 (IN-1k) | standard, clean-selected checkpoint | res_16 | 41.9 ± 14.5 | happy, sad, sad |
+| ResNet-18 (IN-1k) | standard, clean-selected checkpoint | res_8 | 74.9 ± 24.2 | neutral, sad, sad |
+| ResNet-50 (IN-1k) | standard training | clean | 27.3 ± 0.9 | happy, happy, happy |
+| ResNet-50 (IN-1k) | standard training | noise_0.025 | 30.4 ± 3.3 | neutral, neutral, neutral |
+| ResNet-50 (IN-1k) | standard training | noise_0.05 | 36.5 ± 0.7 | happy, neutral, neutral |
+| ResNet-50 (IN-1k) | standard training | noise_0.1 | 56.8 ± 15.0 | happy, happy, sad |
+| ResNet-50 (IN-1k) | standard training | noise_0.15 | 72.9 ± 22.1 | happy, happy, sad |
+| ResNet-50 (IN-1k) | standard training | noise_0.2 | 79.7 ± 21.2 | happy, sad, sad |
+| ResNet-50 (IN-1k) | standard training | res_40 | 30.4 ± 0.5 | happy, happy, sad |
+| ResNet-50 (IN-1k) | standard training | res_32 | 32.2 ± 3.8 | happy, happy, sad |
+| ResNet-50 (IN-1k) | standard training | res_24 | 37.5 ± 12.1 | angry, happy, angry |
+| ResNet-50 (IN-1k) | standard training | res_16 | 45.8 ± 16.0 | sad, happy, sad |
+| ResNet-50 (IN-1k) | standard training | res_8 | 61.2 ± 26.8 | fear, happy, sad |
+| ResNet-50 (IN-1k) | noise augmentation | clean | 26.3 ± 0.9 | sad, happy, happy |
+| ResNet-50 (IN-1k) | noise augmentation | noise_0.025 | 26.1 ± 1.0 | happy, happy, happy |
+| ResNet-50 (IN-1k) | noise augmentation | noise_0.05 | 26.2 ± 1.4 | happy, happy, happy |
+| ResNet-50 (IN-1k) | noise augmentation | noise_0.1 | 25.9 ± 1.6 | sad, happy, happy |
+| ResNet-50 (IN-1k) | noise augmentation | noise_0.15 | 27.4 ± 2.2 | sad, happy, sad |
+| ResNet-50 (IN-1k) | noise augmentation | noise_0.2 | 33.9 ± 8.4 | neutral, sad, sad |
+| ResNet-50 (IN-1k) | noise augmentation | res_40 | 29.7 ± 4.7 | sad, happy, happy |
+| ResNet-50 (IN-1k) | noise augmentation | res_32 | 32.0 ± 5.9 | sad, happy, happy |
+| ResNet-50 (IN-1k) | noise augmentation | res_24 | 38.0 ± 9.3 | sad, happy, happy |
+| ResNet-50 (IN-1k) | noise augmentation | res_16 | 43.6 ± 17.8 | sad, happy, happy |
+| ResNet-50 (IN-1k) | noise augmentation | res_8 | 65.0 ± 26.4 | sad, neutral, neutral |
+| ResNet-50 (IN-1k) | standard, clean-selected checkpoint | clean | 26.8 ± 2.3 | happy, happy, happy |
+| ResNet-50 (IN-1k) | standard, clean-selected checkpoint | noise_0.025 | 28.7 ± 1.6 | happy, sad, neutral |
+| ResNet-50 (IN-1k) | standard, clean-selected checkpoint | noise_0.05 | 41.3 ± 5.3 | sad, sad, neutral |
+| ResNet-50 (IN-1k) | standard, clean-selected checkpoint | noise_0.1 | 74.4 ± 19.9 | sad, sad, sad |
+| ResNet-50 (IN-1k) | standard, clean-selected checkpoint | noise_0.15 | 85.9 ± 12.3 | sad, sad, sad |
+| ResNet-50 (IN-1k) | standard, clean-selected checkpoint | noise_0.2 | 90.4 ± 8.3 | sad, sad, sad |
+| ResNet-50 (IN-1k) | standard, clean-selected checkpoint | res_40 | 29.6 ± 2.1 | happy, happy, sad |
+| ResNet-50 (IN-1k) | standard, clean-selected checkpoint | res_32 | 30.5 ± 3.9 | happy, happy, sad |
+| ResNet-50 (IN-1k) | standard, clean-selected checkpoint | res_24 | 34.0 ± 5.0 | sad, happy, angry |
+| ResNet-50 (IN-1k) | standard, clean-selected checkpoint | res_16 | 53.8 ± 16.3 | sad, sad, sad |
+| ResNet-50 (IN-1k) | standard, clean-selected checkpoint | res_8 | 57.8 ± 20.4 | sad, neutral, sad |
+| ViT-B/16 (IN-21k) | standard training | clean | 26.4 ± 0.4 | happy, happy, happy |
+| ViT-B/16 (IN-21k) | standard training | noise_0.025 | 25.0 ± 0.3 | happy, happy, happy |
+| ViT-B/16 (IN-21k) | standard training | noise_0.05 | 29.6 ± 2.1 | sad, sad, sad |
+| ViT-B/16 (IN-21k) | standard training | noise_0.1 | 38.2 ± 7.2 | sad, sad, sad |
+| ViT-B/16 (IN-21k) | standard training | noise_0.15 | 38.3 ± 16.6 | sad, sad, sad |
+| ViT-B/16 (IN-21k) | standard training | noise_0.2 | 45.3 ± 18.4 | sad, angry, angry |
+| ViT-B/16 (IN-21k) | standard training | res_40 | 25.5 ± 0.6 | happy, happy, happy |
+| ViT-B/16 (IN-21k) | standard training | res_32 | 26.2 ± 1.2 | sad, sad, sad |
+| ViT-B/16 (IN-21k) | standard training | res_24 | 34.1 ± 2.6 | sad, sad, sad |
+| ViT-B/16 (IN-21k) | standard training | res_16 | 38.7 ± 5.6 | sad, sad, sad |
+| ViT-B/16 (IN-21k) | standard training | res_8 | 58.0 ± 22.3 | sad, sad, angry |
+| ViT-B/16 (IN-21k) | noise augmentation | clean | 26.3 ± 0.3 | happy, happy, happy |
+| ViT-B/16 (IN-21k) | noise augmentation | noise_0.025 | 26.2 ± 0.2 | happy, happy, happy |
+| ViT-B/16 (IN-21k) | noise augmentation | noise_0.05 | 26.6 ± 0.3 | happy, happy, happy |
+| ViT-B/16 (IN-21k) | noise augmentation | noise_0.1 | 27.1 ± 0.3 | happy, happy, happy |
+| ViT-B/16 (IN-21k) | noise augmentation | noise_0.15 | 28.2 ± 0.4 | happy, happy, happy |
+| ViT-B/16 (IN-21k) | noise augmentation | noise_0.2 | 29.7 ± 0.6 | happy, happy, happy |
+| ViT-B/16 (IN-21k) | noise augmentation | res_40 | 25.9 ± 0.2 | happy, happy, happy |
+| ViT-B/16 (IN-21k) | noise augmentation | res_32 | 28.7 ± 1.6 | sad, sad, sad |
+| ViT-B/16 (IN-21k) | noise augmentation | res_24 | 37.4 ± 3.1 | sad, sad, sad |
+| ViT-B/16 (IN-21k) | noise augmentation | res_16 | 40.6 ± 3.9 | sad, sad, sad |
+| ViT-B/16 (IN-21k) | noise augmentation | res_8 | 85.8 ± 4.9 | sad, sad, sad |
+| ViT-B/16 (IN-21k) | standard, clean-selected checkpoint | clean | 25.9 ± 0.4 | happy, happy, happy |
+| ViT-B/16 (IN-21k) | standard, clean-selected checkpoint | noise_0.025 | 25.5 ± 1.6 | happy, sad, happy |
+| ViT-B/16 (IN-21k) | standard, clean-selected checkpoint | noise_0.05 | 31.7 ± 2.6 | sad, sad, sad |
+| ViT-B/16 (IN-21k) | standard, clean-selected checkpoint | noise_0.1 | 40.1 ± 4.6 | sad, sad, sad |
+| ViT-B/16 (IN-21k) | standard, clean-selected checkpoint | noise_0.15 | 39.9 ± 11.9 | sad, sad, sad |
+| ViT-B/16 (IN-21k) | standard, clean-selected checkpoint | noise_0.2 | 42.8 ± 17.5 | sad, angry, neutral |
+| ViT-B/16 (IN-21k) | standard, clean-selected checkpoint | res_40 | 25.6 ± 0.4 | happy, happy, happy |
+| ViT-B/16 (IN-21k) | standard, clean-selected checkpoint | res_32 | 26.1 ± 1.4 | sad, sad, sad |
+| ViT-B/16 (IN-21k) | standard, clean-selected checkpoint | res_24 | 32.6 ± 2.9 | sad, sad, sad |
+| ViT-B/16 (IN-21k) | standard, clean-selected checkpoint | res_16 | 36.5 ± 3.0 | sad, sad, sad |
+| ViT-B/16 (IN-21k) | standard, clean-selected checkpoint | res_8 | 55.4 ± 13.6 | sad, fear, angry |
 
 ## 3. Test-set sampling uncertainty
 
@@ -134,52 +170,66 @@ Bootstrap with 5000 resamples of the 3268 test images; trained models are held f
 | Baseline CNN | standard training | 53.2 [51.7, 54.6] | 37.5 [36.5, 38.5] | 38.0 [36.9, 39.1] |
 | Baseline CNN | noise augmentation | 53.5 [52.0, 54.9] | 47.5 [46.3, 48.8] | 39.4 [38.3, 40.6] |
 | Baseline CNN | standard, clean-selected checkpoint | 53.9 [52.5, 55.4] | 34.4 [33.5, 35.2] | 38.7 [37.6, 39.8] |
-| ResNet-18 (pretrained) | standard training | 61.2 [59.9, 62.6] | 37.8 [36.8, 38.8] | 38.6 [37.5, 39.5] |
-| ResNet-18 (pretrained) | noise augmentation | 63.1 [61.7, 64.5] | 56.7 [55.5, 58.0] | 47.7 [46.6, 48.9] |
-| ResNet-18 (pretrained) | standard, clean-selected checkpoint | 63.7 [62.4, 65.1] | 33.7 [32.8, 34.6] | 39.7 [38.8, 40.6] |
-| ViT-B/16 (pretrained) | standard training | 69.3 [67.8, 70.7] | 44.0 [43.0, 44.9] | 45.8 [44.8, 46.9] |
-| ViT-B/16 (pretrained) | noise augmentation | 68.5 [67.0, 70.0] | 61.9 [60.6, 63.2] | 49.8 [48.6, 51.0] |
-| ViT-B/16 (pretrained) | standard, clean-selected checkpoint | 69.5 [68.0, 70.9] | 43.2 [42.3, 44.2] | 45.7 [44.7, 46.7] |
+| ResNet-18 (IN-1k) | standard training | 61.2 [59.9, 62.6] | 37.8 [36.8, 38.8] | 38.6 [37.5, 39.5] |
+| ResNet-18 (IN-1k) | noise augmentation | 63.1 [61.7, 64.5] | 56.7 [55.5, 58.0] | 47.7 [46.6, 48.9] |
+| ResNet-18 (IN-1k) | standard, clean-selected checkpoint | 63.7 [62.4, 65.1] | 33.7 [32.8, 34.6] | 39.7 [38.8, 40.6] |
+| ResNet-50 (IN-1k) | standard training | 63.4 [62.0, 64.7] | 37.1 [36.2, 38.1] | 39.2 [38.3, 40.1] |
+| ResNet-50 (IN-1k) | noise augmentation | 64.2 [62.8, 65.6] | 54.1 [53.0, 55.2] | 45.1 [44.2, 46.1] |
+| ResNet-50 (IN-1k) | standard, clean-selected checkpoint | 63.6 [62.2, 64.9] | 32.8 [31.9, 33.8] | 37.7 [36.9, 38.7] |
+| ViT-B/16 (IN-21k) | standard training | 69.3 [67.8, 70.7] | 44.0 [43.0, 44.9] | 45.8 [44.8, 46.9] |
+| ViT-B/16 (IN-21k) | noise augmentation | 68.5 [67.0, 70.0] | 61.9 [60.6, 63.2] | 49.8 [48.6, 51.0] |
+| ViT-B/16 (IN-21k) | standard, clean-selected checkpoint | 69.5 [68.0, 70.9] | 43.2 [42.3, 44.2] | 45.7 [44.7, 46.7] |
 
 ### Noise augmentation minus standard training (same architecture)
 Difference in seed-averaged accuracy, percentage points, with a 95% bootstrap interval over test images.
 | Comparison | Clean | Noise avg | Resolution avg |
 |---|---|---|---|
 | Baseline CNN | +0.3 [-0.6, +1.3] | +10.0 [+9.1, +10.8] * | +1.4 [+0.7, +2.1] * |
-| ResNet-18 (pretrained) | +1.8 [+0.8, +2.8] * | +18.9 [+17.9, +20.0] * | +9.2 [+8.4, +9.9] * |
-| ViT-B/16 (pretrained) | -0.7 [-1.5, +0.0] | +17.9 [+16.9, +18.8] * | +3.9 [+3.3, +4.5] * |
+| ResNet-18 (IN-1k) | +1.8 [+0.8, +2.8] * | +18.9 [+17.9, +20.0] * | +9.2 [+8.4, +9.9] * |
+| ResNet-50 (IN-1k) | +0.8 [-0.1, +1.8] | +16.9 [+16.0, +17.8] * | +5.9 [+5.2, +6.7] * |
+| ViT-B/16 (IN-21k) | -0.7 [-1.5, +0.0] | +17.9 [+16.9, +18.8] * | +3.9 [+3.3, +4.5] * |
 
 ### Clean-selected checkpoint minus proposal-rule checkpoint (standard training)
 Difference in seed-averaged accuracy, percentage points, with a 95% bootstrap interval over test images.
 | Comparison | Clean | Noise avg | Resolution avg |
 |---|---|---|---|
 | Baseline CNN | +0.8 [-0.1, +1.6] | -3.1 [-3.8, -2.5] * | +0.7 [+0.1, +1.2] * |
-| ResNet-18 (pretrained) | +2.5 [+1.5, +3.5] * | -4.1 [-5.0, -3.3] * | +1.1 [+0.5, +1.8] * |
-| ViT-B/16 (pretrained) | +0.2 [-0.4, +0.8] | -0.8 [-1.1, -0.4] * | -0.2 [-0.6, +0.2] |
+| ResNet-18 (IN-1k) | +2.5 [+1.5, +3.5] * | -4.1 [-5.0, -3.3] * | +1.1 [+0.5, +1.8] * |
+| ResNet-50 (IN-1k) | +0.2 [-0.5, +0.9] | -4.3 [-5.0, -3.5] * | -1.5 [-1.9, -0.9] * |
+| ViT-B/16 (IN-21k) | +0.2 [-0.4, +0.8] | -0.8 [-1.1, -0.4] * | -0.2 [-0.6, +0.2] |
 
 ### Architecture comparisons, standard training
 Difference in seed-averaged accuracy, percentage points, with a 95% bootstrap interval over test images.
 | Comparison | Clean | Noise avg | Resolution avg |
 |---|---|---|---|
-| ResNet-18 (pretrained) minus Baseline CNN | +8.1 [+6.9, +9.3] * | +0.3 [-0.7, +1.3] | +0.6 [-0.2, +1.3] |
-| ViT-B/16 (pretrained) minus Baseline CNN | +16.1 [+14.7, +17.5] * | +6.5 [+5.5, +7.5] * | +7.8 [+6.8, +8.9] * |
-| ViT-B/16 (pretrained) minus ResNet-18 (pretrained) | +8.0 [+7.0, +9.1] * | +6.2 [+5.2, +7.1] * | +7.3 [+6.4, +8.2] * |
+| ResNet-18 (IN-1k) minus Baseline CNN | +8.1 [+6.9, +9.3] * | +0.3 [-0.7, +1.3] | +0.6 [-0.2, +1.3] |
+| ResNet-50 (IN-1k) minus Baseline CNN | +10.2 [+9.0, +11.5] * | -0.4 [-1.3, +0.6] | +1.2 [+0.3, +2.0] * |
+| ViT-B/16 (IN-21k) minus Baseline CNN | +16.1 [+14.7, +17.5] * | +6.5 [+5.5, +7.5] * | +7.8 [+6.8, +8.9] * |
+| ResNet-50 (IN-1k) minus ResNet-18 (IN-1k) | +2.2 [+1.2, +3.1] * | -0.7 [-1.1, -0.2] * | +0.6 [-0.0, +1.3] |
+| ViT-B/16 (IN-21k) minus ResNet-18 (IN-1k) | +8.0 [+7.0, +9.1] * | +6.2 [+5.2, +7.1] * | +7.3 [+6.4, +8.2] * |
+| ViT-B/16 (IN-21k) minus ResNet-50 (IN-1k) | +5.9 [+4.8, +6.9] * | +6.8 [+6.0, +7.7] * | +6.6 [+5.9, +7.4] * |
 
 ### Architecture comparisons, noise augmentation
 Difference in seed-averaged accuracy, percentage points, with a 95% bootstrap interval over test images.
 | Comparison | Clean | Noise avg | Resolution avg |
 |---|---|---|---|
-| ResNet-18 (pretrained) minus Baseline CNN | +9.6 [+8.4, +10.8] * | +9.2 [+8.4, +10.1] * | +8.3 [+7.5, +9.2] * |
-| ViT-B/16 (pretrained) minus Baseline CNN | +15.1 [+13.7, +16.5] * | +14.4 [+13.3, +15.4] * | +10.4 [+9.3, +11.4] * |
-| ViT-B/16 (pretrained) minus ResNet-18 (pretrained) | +5.5 [+4.4, +6.5] * | +5.1 [+4.3, +5.9] * | +2.1 [+1.2, +2.9] * |
+| ResNet-18 (IN-1k) minus Baseline CNN | +9.6 [+8.4, +10.8] * | +9.2 [+8.4, +10.1] * | +8.3 [+7.5, +9.2] * |
+| ResNet-50 (IN-1k) minus Baseline CNN | +10.7 [+9.4, +12.0] * | +6.6 [+5.6, +7.5] * | +5.8 [+4.9, +6.7] * |
+| ViT-B/16 (IN-21k) minus Baseline CNN | +15.1 [+13.7, +16.5] * | +14.4 [+13.3, +15.4] * | +10.4 [+9.3, +11.4] * |
+| ResNet-50 (IN-1k) minus ResNet-18 (IN-1k) | +1.1 [+0.3, +2.0] * | -2.7 [-3.4, -1.9] * | -2.6 [-3.2, -1.9] * |
+| ViT-B/16 (IN-21k) minus ResNet-18 (IN-1k) | +5.5 [+4.4, +6.5] * | +5.1 [+4.3, +5.9] * | +2.1 [+1.2, +2.9] * |
+| ViT-B/16 (IN-21k) minus ResNet-50 (IN-1k) | +4.3 [+3.2, +5.4] * | +7.8 [+7.0, +8.6] * | +4.6 [+3.7, +5.5] * |
 
 ### Architecture comparisons, standard, clean-selected checkpoint
 Difference in seed-averaged accuracy, percentage points, with a 95% bootstrap interval over test images.
 | Comparison | Clean | Noise avg | Resolution avg |
 |---|---|---|---|
-| ResNet-18 (pretrained) minus Baseline CNN | +9.8 [+8.5, +11.0] * | -0.7 [-1.7, +0.2] | +1.0 [+0.2, +1.8] * |
-| ViT-B/16 (pretrained) minus Baseline CNN | +15.5 [+14.1, +16.9] * | +8.8 [+7.9, +9.8] * | +7.0 [+5.9, +8.0] * |
-| ViT-B/16 (pretrained) minus ResNet-18 (pretrained) | +5.7 [+4.6, +6.8] * | +9.5 [+8.7, +10.4] * | +6.0 [+5.1, +6.8] * |
+| ResNet-18 (IN-1k) minus Baseline CNN | +9.8 [+8.5, +11.0] * | -0.7 [-1.7, +0.2] | +1.0 [+0.2, +1.8] * |
+| ResNet-50 (IN-1k) minus Baseline CNN | +9.6 [+8.4, +10.8] * | -1.5 [-2.6, -0.5] * | -0.9 [-1.8, -0.1] * |
+| ViT-B/16 (IN-21k) minus Baseline CNN | +15.5 [+14.1, +16.9] * | +8.8 [+7.9, +9.8] * | +7.0 [+5.9, +8.0] * |
+| ResNet-50 (IN-1k) minus ResNet-18 (IN-1k) | -0.1 [-1.1, +0.9] | -0.8 [-1.3, -0.4] * | -2.0 [-2.6, -1.3] * |
+| ViT-B/16 (IN-21k) minus ResNet-18 (IN-1k) | +5.7 [+4.6, +6.8] * | +9.5 [+8.7, +10.4] * | +6.0 [+5.1, +6.8] * |
+| ViT-B/16 (IN-21k) minus ResNet-50 (IN-1k) | +5.9 [+4.8, +7.0] * | +10.4 [+9.5, +11.2] * | +7.9 [+7.2, +8.7] * |
 
 `*` marks intervals that exclude zero. These intervals reflect test-set sampling only; seed-to-seed variation is reported separately as the SD over three seeds.
 
@@ -191,9 +241,12 @@ Recall on original images -> recall at sigma = 0.1 / at 24 px (seed mean, %).
 | Baseline CNN | standard training | 41 -> 29 / 15 | 11 -> 1 / 1 | 31 -> 8 / 22 | 82 -> 52 / 76 | 42 -> 20 / 48 | 61 -> 38 / 21 | 49 -> 59 / 20 |
 | Baseline CNN | noise augmentation | 34 -> 30 / 12 | 10 -> 5 / 4 | 30 -> 23 / 23 | 78 -> 74 / 68 | 50 -> 45 / 63 | 59 -> 52 / 27 | 56 -> 50 / 28 |
 | Baseline CNN | standard, clean-selected checkpoint | 43 -> 21 / 18 | 10 -> 4 / 1 | 29 -> 7 / 18 | 80 -> 34 / 71 | 49 -> 19 / 54 | 58 -> 29 / 26 | 51 -> 69 / 23 |
-| ResNet-18 (pretrained) | standard training | 53 -> 17 / 20 | 18 -> 0 / 4 | 40 -> 3 / 12 | 91 -> 68 / 88 | 49 -> 43 / 39 | 65 -> 13 / 24 | 56 -> 23 / 16 |
-| ResNet-18 (pretrained) | noise augmentation | 51 -> 42 / 22 | 30 -> 24 / 17 | 37 -> 30 / 26 | 87 -> 82 / 79 | 53 -> 48 / 61 | 68 -> 66 / 48 | 69 -> 67 / 53 |
-| ResNet-18 (pretrained) | standard, clean-selected checkpoint | 62 -> 7 / 28 | 40 -> 0 / 2 | 43 -> 5 / 31 | 88 -> 33 / 83 | 43 -> 87 / 37 | 66 -> 6 / 22 | 67 -> 6 / 20 |
-| ViT-B/16 (pretrained) | standard training | 63 -> 35 / 51 | 54 -> 1 / 9 | 48 -> 20 / 28 | 91 -> 50 / 71 | 56 -> 62 / 66 | 77 -> 40 / 53 | 71 -> 38 / 22 |
-| ViT-B/16 (pretrained) | noise augmentation | 60 -> 53 / 50 | 40 -> 28 / 14 | 47 -> 38 / 29 | 91 -> 86 / 78 | 57 -> 51 / 74 | 73 -> 71 / 55 | 71 -> 64 / 32 |
-| ViT-B/16 (pretrained) | standard, clean-selected checkpoint | 60 -> 32 / 50 | 51 -> 1 / 4 | 50 -> 26 / 31 | 91 -> 46 / 71 | 60 -> 64 / 62 | 76 -> 38 / 49 | 69 -> 31 / 22 |
+| ResNet-18 (IN-1k) | standard training | 53 -> 17 / 20 | 18 -> 0 / 4 | 40 -> 3 / 12 | 91 -> 68 / 88 | 49 -> 43 / 39 | 65 -> 13 / 24 | 56 -> 23 / 16 |
+| ResNet-18 (IN-1k) | noise augmentation | 51 -> 42 / 22 | 30 -> 24 / 17 | 37 -> 30 / 26 | 87 -> 82 / 79 | 53 -> 48 / 61 | 68 -> 66 / 48 | 69 -> 67 / 53 |
+| ResNet-18 (IN-1k) | standard, clean-selected checkpoint | 62 -> 7 / 28 | 40 -> 0 / 2 | 43 -> 5 / 31 | 88 -> 33 / 83 | 43 -> 87 / 37 | 66 -> 6 / 22 | 67 -> 6 / 20 |
+| ResNet-50 (IN-1k) | standard training | 52 -> 4 / 42 | 36 -> 0 / 9 | 41 -> 4 / 28 | 89 -> 72 / 68 | 52 -> 53 / 38 | 69 -> 10 / 32 | 63 -> 13 / 17 |
+| ResNet-50 (IN-1k) | noise augmentation | 58 -> 50 / 35 | 45 -> 27 / 22 | 38 -> 32 / 27 | 87 -> 79 / 82 | 53 -> 49 / 46 | 66 -> 59 / 48 | 69 -> 55 / 37 |
+| ResNet-50 (IN-1k) | standard, clean-selected checkpoint | 51 -> 4 / 45 | 46 -> 2 / 17 | 42 -> 5 / 29 | 88 -> 32 / 62 | 56 -> 85 / 47 | 69 -> 5 / 16 | 62 -> 7 / 12 |
+| ViT-B/16 (IN-21k) | standard training | 63 -> 35 / 51 | 54 -> 1 / 9 | 48 -> 20 / 28 | 91 -> 50 / 71 | 56 -> 62 / 66 | 77 -> 40 / 53 | 71 -> 38 / 22 |
+| ViT-B/16 (IN-21k) | noise augmentation | 60 -> 53 / 50 | 40 -> 28 / 14 | 47 -> 38 / 29 | 91 -> 86 / 78 | 57 -> 51 / 74 | 73 -> 71 / 55 | 71 -> 64 / 32 |
+| ViT-B/16 (IN-21k) | standard, clean-selected checkpoint | 60 -> 32 / 50 | 51 -> 1 / 4 | 50 -> 26 / 31 | 91 -> 46 / 71 | 60 -> 64 / 62 | 76 -> 38 / 49 | 69 -> 31 / 22 |

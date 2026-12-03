@@ -98,7 +98,7 @@ def collapse_table(runs):
 
 
 def fig_collapse(runs, out, variants=("std", "aug")):
-    fig, axes = plt.subplots(1, 2, figsize=(11, 4.3), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(11, 4.8), sharey=True)
     ts = true_share(runs).max()
     for ax, kind in zip(axes, ("noise", "res")):
         lv = [l for l, _ in A.conds(kind)]
@@ -111,7 +111,9 @@ def fig_collapse(runs, out, variants=("std", "aug")):
             ax.fill_between(x, m - sd, m + sd, color=kw["color"], alpha=0.10, linewidth=0)
             ax.plot(x, m, label=f"{A.ARCH_LABEL[a]}, {A.VAR_LABEL[v]}", **kw)
         ax.axhline(ts, color=A.TEXT_MUTED, linestyle=(0, (1, 2)), linewidth=1.2)
-        ax.text(x[0], ts - 0.012, f"largest true class: {ts * 100:.1f}%", color=A.TEXT_MID, fontsize=8.5, va="top")
+        ax.annotate(f"largest true class: {ts * 100:.1f}%", xy=(x[0], ts), xytext=(0, -14),
+                    textcoords="offset points", color=A.TEXT_MID, fontsize=8.5, va="top")
+        ax.set_ylim(0.16, 1.04)
         ax.set_xticks(x)
         if kind == "noise":
             ax.set_xticklabels(["0"] + [f"{l:g}" for l in lv])
@@ -125,10 +127,11 @@ def fig_collapse(runs, out, variants=("std", "aug")):
         A.style(ax)
     axes[0].set_ylabel("Share of test images assigned\nto the most-predicted class")
     h, l = axes[0].get_legend_handles_labels()
-    fig.legend(h, l, loc="upper center", ncol=2 if len(l) <= 6 else 3, frameon=False, fontsize=9, labelcolor=A.TEXT_MID,
-               handlelength=3, bbox_to_anchor=(0.5, 1.0))
-    nrows = int(np.ceil(len(l) / (2 if len(l) <= 6 else 3)))
-    fig.tight_layout(rect=(0, 0, 1, 1 - 0.065 * nrows - 0.02))
+    nrows = int(np.ceil(len(l) / 2))
+    order = sorted(range(len(l)), key=lambda i: (i % 2, i))   # legend fills by column: standard runs left, augmented right
+    fig.legend([h[i] for i in order], [l[i] for i in order], loc="upper center", ncol=2, frameon=False,
+               fontsize=9, labelcolor=A.TEXT_MID, handlelength=3, columnspacing=3, bbox_to_anchor=(0.5, 1.0))
+    fig.tight_layout(rect=(0, 0, 1, 1 - 0.055 * nrows - 0.03))
     fig.savefig(os.path.join(out, "fig_prediction_collapse.png"))
     plt.close(fig)
 
@@ -141,7 +144,7 @@ def fig_pred_heatmaps(runs, out, variant="std"):
     cmap = plt.get_cmap(A.HEATMAP_CMAP)
     conds = ["clean"] + primary_conds("noise") + primary_conds("res")
     ylab = ["original"] + [rf"$\sigma$ = {l:g}" for l, _ in A.conds("noise")] + [f"{l} px" for l, _ in A.conds("res")]
-    fig, axes = plt.subplots(1, len(archs) + 1, figsize=(3.6 * len(archs) + 1.5, 5.2),
+    fig, axes = plt.subplots(1, len(archs) + 1, figsize=(3.3 * len(archs) + 1.4, 5.2),
                              gridspec_kw={"width_ratios": [7] * len(archs) + [0.0001]})
     axes = np.atleast_1d(axes)
     axes[-1].axis("off")

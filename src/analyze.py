@@ -23,12 +23,13 @@ import matplotlib.ticker
 # ---- chart style (hue = architecture, line/marker style = training variant) ----
 TEXT_DARK, TEXT_MID, TEXT_MUTED = "#111111", "#444444", "#777777"
 GRID_COLOR, SPINE_COLOR, BG_COLOR = "#e5e5e5", "#bbbbbb", "#ffffff"
-ARCH_COLOR = {"cnn": "#1f77b4", "resnet18": "#e0662b", "vit_b16": "#2ca02c"}
-ARCH_LABEL = {"cnn": "Baseline CNN", "resnet18": "ResNet-18 (pretrained)", "vit_b16": "ViT-B/16 (pretrained)"}
+ARCH_COLOR = {"cnn": "#1f77b4", "resnet18": "#e0662b", "resnet50": "#9467bd", "vit_b16": "#2ca02c"}
+ARCH_LABEL = {"cnn": "Baseline CNN", "resnet18": "ResNet-18 (IN-1k)",
+              "resnet50": "ResNet-50 (IN-1k)", "vit_b16": "ViT-B/16 (IN-21k)"}
 VAR_LABEL = {"std": "standard training", "aug": "noise augmentation",
              "ref": "standard, clean-selected checkpoint"}
 HEATMAP_CMAP = "Blues"
-ARCHS, VARIANTS = ("cnn", "resnet18", "vit_b16"), ("std", "aug")
+ARCHS, VARIANTS = ("cnn", "resnet18", "resnet50", "vit_b16"), ("std", "aug")
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10, "axes.titlesize": 11,
                      "axes.titleweight": "bold", "axes.titlelocation": "left", "figure.dpi": 100,
                      "savefig.dpi": 200, "savefig.facecolor": BG_COLOR, "figure.facecolor": BG_COLOR})
@@ -207,7 +208,7 @@ def majority_rate(runs, split="test"):
 
 
 def fig_degradation(runs, out, metric="acc", relative=False, extended=False, name="fig_degradation_acc"):
-    fig, axes = plt.subplots(1, 2, figsize=(11, 4.3), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(11, 4.8), sharey=True)
     for ax, kind in zip(axes, ("noise", "res")):
         cl = conds(kind, extended)
         xs = [0.0 if kind == "noise" else 48] + [l for l, _ in cl]
@@ -337,7 +338,8 @@ def fig_aug_delta(runs, out):
     fig.suptitle("Effect of noise augmentation: augmented minus standard training (same seed)", x=0.01, y=0.985,
                  ha="left", fontsize=11, fontweight="bold", color=TEXT_DARK)
     h, l = ax.get_legend_handles_labels()
-    fig.legend(h, l, frameon=False, fontsize=9, labelcolor=TEXT_MID, ncol=3, loc="upper left", bbox_to_anchor=(0.045, 0.93))
+    fig.legend(h, l, frameon=False, fontsize=9, labelcolor=TEXT_MID, ncol=min(len(archs), 4),
+               loc="upper left", bbox_to_anchor=(0.02, 0.935), columnspacing=1.8)
     fig.tight_layout(rect=(0, 0, 1, 0.86))
     fig.savefig(os.path.join(out, "fig_augmentation_effect.png"))
     plt.close(fig)
@@ -366,7 +368,7 @@ def fig_recall_heatmaps(runs, out):
         return
     cl = [(None, "clean")] + conds("noise") + conds("res")
     xt = ["orig."] + [rf"$\sigma${l:g}" for l, _ in conds("noise")] + [f"{l}px" for l, _ in conds("res")]
-    fig, axes = plt.subplots(len(cfgs), 1, figsize=(9.5, 2.5 * len(cfgs)), squeeze=False)
+    fig, axes = plt.subplots(len(cfgs), 1, figsize=(9.5, 1.75 * len(cfgs)), squeeze=False)
     for ax, (a, v) in zip(axes[:, 0], cfgs):
         M = np.array([np.mean([runs[(a, v, s)]["metrics"]["test"][c]["recall"] for s in seeds_of(runs, a, v)], 0)
                       for _, c in cl]).T
@@ -400,8 +402,13 @@ def fig_learning_curves(runs, out, variant="std"):
     if not archs:
         return
     from matplotlib.lines import Line2D
-    fig, axes = plt.subplots(1, len(archs), figsize=(4.4 * len(archs), 4.1), squeeze=False)
-    for ax, a in zip(axes[0], archs):
+    if len(archs) == 4:
+        fig, axes = plt.subplots(2, 2, figsize=(9.6, 6.2), sharey=True, squeeze=False)
+        panels = axes.flat
+    else:
+        fig, axes = plt.subplots(1, len(archs), figsize=(4.4 * len(archs), 4.1), sharey=True, squeeze=False)
+        panels = axes[0]
+    for ax, a in zip(panels, archs):
         c = ARCH_COLOR[a]
         for s_ in seeds_of(runs, a, variant):
             r = runs[(a, variant, s_)]
@@ -417,10 +424,12 @@ def fig_learning_curves(runs, out, variant="std"):
                     markeredgewidth=2, linestyle="none", zorder=5)
         style(ax)
         ax.set_title(ARCH_LABEL[a])
-        ax.set_xlabel("Epoch")
         ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0, decimals=0))
         ax.xaxis.set_major_locator(matplotlib.ticker.MaxNLocator(integer=True, nbins=8))
-    axes[0][0].set_ylabel("Validation accuracy")
+    for ax in axes[:, 0]:
+        ax.set_ylabel("Validation accuracy")
+    for ax in axes[-1, :]:
+        ax.set_xlabel("Epoch")
     handles = [Line2D([], [], color=TEXT_MID, linewidth=1.8, label="original validation images"),
                Line2D([], [], color=TEXT_MID, linewidth=1.8, linestyle=(0, (4, 2)), label="noisy validation images"),
                Line2D([], [], color=TEXT_MID, marker="o", markersize=8, markerfacecolor=TEXT_MID, markeredgecolor=BG_COLOR,
@@ -428,8 +437,8 @@ def fig_learning_curves(runs, out, variant="std"):
     fig.suptitle(f"Validation accuracy during {VAR_LABEL[variant]}", x=0.01, y=0.985, ha="left", va="top",
                  fontsize=11, fontweight="bold", color=TEXT_DARK)
     fig.legend(handles=handles, loc="upper left", ncol=3, frameon=False, fontsize=9, labelcolor=TEXT_MID,
-               bbox_to_anchor=(0.0, 0.925), handlelength=3)
-    fig.tight_layout(rect=(0, 0, 1, 0.85))
+               bbox_to_anchor=(0.0, 0.945 if len(archs) == 4 else 0.925), handlelength=3)
+    fig.tight_layout(rect=(0, 0, 1, 0.90 if len(archs) == 4 else 0.85))
     fig.savefig(os.path.join(out, "fig_learning_curves.png" if variant == "std" else f"fig_learning_curves_{variant}.png"))
     plt.close(fig)
 

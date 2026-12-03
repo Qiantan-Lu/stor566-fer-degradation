@@ -50,6 +50,7 @@ AUG_GRID = [(0.5, 0.1), (0.5, 0.2), (0.8, 0.1), (0.8, 0.2)]
 ARCH_SETTINGS = {
     "cnn": dict(lr_grid=[3e-4, 1e-3, 3e-3], aug_grid=AUG_GRID, max_epochs=150, patience=15, batch_size=128),
     "resnet18": dict(lr_grid=[3e-5, 1e-4, 3e-4], aug_grid=AUG_GRID, max_epochs=12, patience=3, batch_size=128),
+    "resnet50": dict(lr_grid=[3e-5, 1e-4, 3e-4], aug_grid=AUG_GRID, max_epochs=12, patience=3, batch_size=128),
     "vit_b16": dict(lr_grid=[1e-5, 2e-5, 5e-5], aug_grid=AUG_GRID, max_epochs=4, patience=4, batch_size=32,
                     extra=dict(optimizer="adamw", weight_decay=0.01, schedule="linear")),
 }
@@ -249,6 +250,25 @@ class ResNet18FER(nn.Module):
         return self.net(x)
 
 
+class ResNet50FER(nn.Module):
+    """torchvision ResNet-50 (ImageNet-1K weights, 7-class head, full fine-tuning)."""
+
+    def __init__(self, pretrained=True):
+        super().__init__()
+        from torchvision.models import ResNet50_Weights, resnet50
+
+        net = resnet50(weights=ResNet50_Weights.IMAGENET1K_V1 if pretrained else None)
+        net.fc = nn.Linear(net.fc.in_features, N_CLASSES)
+        self.net = net
+        self.register_buffer("mean", torch.tensor(IMAGENET_MEAN).view(1, 3, 1, 1))
+        self.register_buffer("std", torch.tensor(IMAGENET_STD).view(1, 3, 1, 1))
+
+    def forward(self, x01):
+        x = F.interpolate(x01, size=(224, 224), mode="bilinear", align_corners=False)
+        x = (x.expand(-1, 3, -1, -1) - self.mean) / self.std
+        return self.net(x)
+
+
 class ViTB16FER(nn.Module):
     """ViT-B/16 (google/vit-base-patch16-224, 7-class head, full fine-tuning)."""
 
@@ -273,12 +293,14 @@ def build_model(arch, pretrained=True):
         return BaselineCNN()
     if arch == "resnet18":
         return ResNet18FER(pretrained=pretrained)
+    if arch == "resnet50":
+        return ResNet50FER(pretrained=pretrained)
     if arch == "vit_b16":
         return ViTB16FER(pretrained=pretrained)
     raise ValueError(arch)
 
 
-EVAL_BATCH = {"cnn": 512, "resnet18": 256, "vit_b16": 128}
+EVAL_BATCH = {"cnn": 512, "resnet18": 256, "resnet50": 128, "vit_b16": 128}
 
 
 def count_params(model):
