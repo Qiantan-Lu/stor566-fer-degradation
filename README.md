@@ -3,7 +3,7 @@
 STOR 566 (Introduction to Deep Learning, Fall 2026, UNC-Chapel Hill) - Group 9  
 Dominic Jiang, Alyson Ficca, Emily Nguyen, Isaiah Lu
 
-Facial-expression classifiers are usually compared on clean test images, whereas practical inputs from cheap cameras or distant crops are often noisy or low-resolution. On FER-2013, we compare four models across five levels of Gaussian noise and five levels of reduced resolution: a 94K-parameter CNN trained from scratch, two ImageNet-1k pretrained residual networks (ResNet-18 and ResNet-50) under identical settings, and ViT-B/16 pretrained on ImageNet-21k and fine-tuned on ImageNet-1k. We also test whether Gaussian-noise augmentation improves robustness to both corruptions.
+Facial-expression classifiers are usually compared on clean test images, whereas practical inputs from cheap cameras or distant crops are often noisy or low-resolution. On FER-2013, we compare four models across five levels of Gaussian noise and five levels of reduced resolution: a 94K-parameter CNN trained from scratch, two ImageNet-1k pretrained residual networks (ResNet-18 and ResNet-50) under the same tuning protocol, and ViT-B/16 pretrained on ImageNet-21k and fine-tuned on ImageNet-1k. We also test whether Gaussian-noise augmentation improves robustness to both corruptions.
 
 ## Results
 
@@ -24,7 +24,7 @@ Test accuracy (%), mean ± standard deviation over three seeds, on the deduplica
 |  | noise augmentation | 68.5 ± 0.5 | 61.9 ± 0.1 | 49.8 ± 0.7 |
 |  | standard, conventional checkpoint | 69.5 ± 0.4 | 43.2 ± 0.3 | 45.7 ± 0.4 |
 
-At matched ImageNet-1k pretraining and identical settings, ResNet-50 ties ResNet-18 under conventional checkpoint selection (63.6% vs. 63.7%) and yields no degradation gain under standard training (-0.7 points under noise, +0.6 under reduced resolution). Under noise augmentation, ResNet-50 selected a weaker training noise setting (`sigma_max=0.1` vs. `0.2` for the other models), so its augmented accuracy sits below ResNet-18.
+At matched ImageNet-1k pretraining and the same tuning protocol, ResNet-50 ties ResNet-18 under conventional checkpoint selection (63.6% vs. 63.7%) and yields no degradation gain under standard training (-0.7 points under noise, +0.6 under reduced resolution). Under noise augmentation, ResNet-50 is 2.7 points below ResNet-18 on the noise average and 2.6 below on the resolution average (but 1.1 above on original images); it selected a weaker training noise setting (`sigma_max=0.1` vs. `0.2` for the other models), which may explain part of the gap.
 
 "Standard" and "noise augmentation" follow the validation selection rule (`S = 0.5 * Acc_val(original) + 0.5 * Acc_val(noisy)`). "Conventional checkpoint" repeats standard training with the checkpoint chosen on original validation accuracy only. Reduced-resolution images are not used for model selection.
 
